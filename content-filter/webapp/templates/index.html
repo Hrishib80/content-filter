@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Recent posts</h1>
+{% if not posts %}<p>No posts yet - run a watcher from the Sources page.</p>{% endif %}
+{% for p in posts %}
+<div class="card">
+  <div class="meta">
+    <b>{{ p.platform }}</b> · {{ p.author }}
+    {% if p.score is not none %}· <span class="score">{{ p.score }}/10</span>{% endif %}
+    {% if p.category %}<span class="badge">{{ p.category }}</span>{% endif %}
+    · {{ p.seen_at }}
+  </div>
+  <div class="text">{{ p.text[:400] }}</div>
+  <div class="meta" style="margin-top:8px">
+    {% if p.url and p.url.startswith('http') %}<a href="{{ p.url }}" target="_blank">open</a> ·{% endif %}
+    {{ p.reason or '' }}
+  </div>
+  <form class="inline" method="post" action="{{ url_for('feedback') }}">
+    <input type="hidden" name="platform" value="{{ p.platform }}">
+    <input type="hidden" name="id" value="{{ p.id }}">
+    <button name="rating" value="1" class="{{ 'active-up' if p.rating == 1 }}">👍 interesting</button>
+    <button name="rating" value="-1" class="{{ 'active-down' if p.rating == -1 }}">👎 boring</button>
+  </form>
+</div>
+{% endfor %}
+{% endblock %}

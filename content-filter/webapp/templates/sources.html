@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Sources &amp; logins</h1>
+
+<h2>What to track</h2>
+{% for platform, s in sources.items() %}
+<div class="card">
+  <b>{{ platform }}</b> — {{ s.label }}
+  <table>
+    {% for v in s.entries %}
+    <tr>
+      <td>{{ v }}</td>
+      <td style="text-align:right">
+        <form class="inline" method="post" action="{{ url_for('remove_source') }}">
+          <input type="hidden" name="platform" value="{{ platform }}">
+          <input type="hidden" name="value" value="{{ v }}">
+          <button>remove</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+    {% if not s.entries %}<tr><td colspan="2" style="color:#999">none configured</td></tr>{% endif %}
+  </table>
+  <br>
+  <form class="inline" method="post" action="{{ url_for('add_source') }}">
+    <input type="hidden" name="platform" value="{{ platform }}">
+    <input type="text" name="value" placeholder="{{ s.placeholder }}" required>
+    <button>add</button>
+  </form>
+  <form class="inline" method="post" action="{{ url_for('run', platform=platform) }}">
+    <button>run now (headless)</button>
+  </form>
+</div>
+{% endfor %}
+
+<h2>No configuration needed</h2>
+<div class="card">
+  <b>Hacker News</b> — top stories
+  <form class="inline" method="post" action="{{ url_for('run', platform='hackernews') }}">
+    <button>run now</button>
+  </form>
+</div>
+
+<h2>Logins (private / logged-in platforms)</h2>
+<p style="color:#666">These read content behind your account. If a login expires, any run will
+automatically open a browser window asking you to log back in.</p>
+{% for platform in statuses %}
+<div class="card">
+  <b>{{ platform }}</b> —
+  {% if statuses[platform].ok %}
+    <span class="dot-ok">✓ logged in</span>
+  {% else %}
+    <span class="dot-no">✗ not logged in</span>
+    {% if statuses[platform].err %} <span style="color:#888">({{ statuses[platform].err }})</span>{% endif %}
+  {% endif %}
+  <form class="inline" method="post" action="{{ url_for('login', platform=platform) }}" style="margin-left:12px">
+    <button>open login window</button>
+  </form>
+  <form class="inline" method="post" action="{{ url_for('run', platform=platform) }}" style="margin-left:8px">
+    <button>run now</button>
+  </form>
+</div>
+{% endfor %}
+{% endblock %}

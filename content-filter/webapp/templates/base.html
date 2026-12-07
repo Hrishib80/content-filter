@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>content-filter</title>
+<style>
+  body { font-family: -apple-system, sans-serif; margin: 0; background: #f5f6f8; color: #1a1a2e; }
+  nav { background: #16213e; padding: 10px 24px; display: flex; gap: 20px; align-items: center; }
+  nav a { color: #cfd8ea; text-decoration: none; font-weight: 500; }
+  nav a:hover { color: #fff; }
+  nav .brand { color: #4fc3f7; font-weight: 700; }
+  main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+  .flash { background: #e3f2fd; border-left: 4px solid #1976d2; padding: 10px 14px;
+           white-space: pre-wrap; margin-bottom: 16px; border-radius: 4px; }
+  .card { background: #fff; border-radius: 8px; padding: 16px; margin-bottom: 12px;
+          box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .meta { color: #666; font-size: 13px; margin-bottom: 6px; }
+  .score { font-weight: 700; }
+  .badge { display: inline-block; background: #eceff1; border-radius: 10px;
+           padding: 1px 9px; font-size: 12px; margin-left: 8px; }
+  .text { white-space: pre-wrap; font-size: 14px; }
+  button { cursor: pointer; border: 1px solid #bbb; background: #fafafa;
+           border-radius: 4px; padding: 4px 10px; font-size: 13px; }
+  button.active-up { background: #c8e6c9; border-color: #388e3c; }
+  button.active-down { background: #ffcdd2; border-color: #d32f2f; }
+  form.inline { display: inline; }
+  input[type=text] { padding: 6px 8px; width: 320px; border: 1px solid #bbb; border-radius: 4px; }
+  textarea { width: 100%; min-height: 120px; padding: 8px; border: 1px solid #bbb; border-radius: 4px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 8px; overflow: hidden; }
+  td, th { padding: 8px 10px; border-bottom: 1px solid #eee; text-align: left; font-size: 14px; }
+  h1 { font-size: 22px; } h2 { font-size: 18px; margin-top: 32px; }
+  .dot-ok { color: #2e7d32; font-weight: 700; } .dot-no { color: #d32f2f; font-weight: 700; }
+</style>
+</head>
+<body>
+<nav>
+  <span class="brand">content-filter</span>
+  <a href="{{ url_for('index') }}">Feed</a>
+  <a href="{{ url_for('sources') }}">Sources &amp; Logins</a>
+  <a href="{{ url_for('settings') }}">Interest Profile</a>
+</nav>
+<main>
+  {% with messages = get_flashed_messages() %}
+    {% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  {% block body %}{% endblock %}
+</main>
+</body>
+</html>

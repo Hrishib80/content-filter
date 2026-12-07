@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Interest profile</h1>
+<p style="color:#666">The classifier scores every post against this. One item per line.
+Your 👍/👎 feedback from the Feed page is also used automatically.</p>
+<form method="post" action="{{ url_for('save_settings') }}">
+  <label><b>You are interested in</b></label><br>
+  <textarea name="interests">{{ interests | join('\n') }}</textarea><br><br>
+  <label><b>Not interested in</b></label><br>
+  <textarea name="not_interested">{{ not_interested | join('\n') }}</textarea><br><br>
+  <label><b>Alert threshold (score ≥)</b>
+  <input type="text" name="threshold" value="{{ threshold }}" size="3"></label>
+  <br><br>
+  <button>Save</button>
+</form>
+{% endblock %}
